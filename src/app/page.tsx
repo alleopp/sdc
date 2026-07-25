@@ -109,15 +109,13 @@ export default function Home() {
             className="mb-14"
           />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-black/10 border border-black/10 rounded-lg overflow-hidden">
-            {siteContent.services.map((service, i) => (
+            {siteContent.services.map((service) => (
               <div
                 key={service.id}
                 className="group bg-cream p-8 md:p-10 transition-colors duration-300 hover:bg-white"
               >
-                <div className="flex items-baseline gap-4 mb-5">
-                  <span className="font-serif text-3xl font-light text-accent/40 group-hover:text-accent transition-colors duration-300">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
+                <div className="flex items-center gap-4 mb-5">
+                  <span className="h-3 w-3 shrink-0 rotate-45 border-2 border-accent/40 bg-transparent group-hover:border-accent group-hover:bg-accent transition-all duration-300" />
                   <span className="h-px flex-1 bg-black/10 group-hover:bg-accent/30 transition-colors duration-300" />
                 </div>
                 <h3 className="font-serif text-xl font-medium mb-3 text-charcoal">{service.title}</h3>
