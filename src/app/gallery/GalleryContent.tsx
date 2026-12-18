@@ -2,28 +2,19 @@
 
 import Image from "next/image";
 import { siteContent } from "@/data/siteContent";
-import { useState, useEffect } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import SectionHeading from "@/components/SectionHeading";
 
 export default function GalleryContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const categoryParam = searchParams.get("category");
-  const [selectedCategory, setSelectedCategory] = useState<string>(categoryParam || "all");
-
-  useEffect(() => {
-    if (categoryParam) {
-      setSelectedCategory(categoryParam);
-    }
-  }, [categoryParam]);
+  const selectedCategory = searchParams.get("category") || "all";
 
   const handleCategoryChange = (category: string) => {
-    setSelectedCategory(category);
     if (category === "all") {
       router.push("/gallery");
     } else {
-      router.push(`/gallery?category=${category}`);
+      router.push(`/gallery?category=${encodeURIComponent(category)}`);
     }
   };
 
